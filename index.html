@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Драйв-Про — Автосервис и шиномонтаж</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #181c23;
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --border: #2a303c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.6; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  header { background: rgba(15,17,21,0.95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+  .logo { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; }
+  .logo span { color: var(--accent); }
+  .phone { font-weight: 700; color: var(--accent); text-decoration: none; font-size: 16px; }
+  .hero { padding: 70px 0 60px; background: radial-gradient(circle at top right, #232936, var(--bg) 60%); }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
+  .badge { display: inline-block; background: rgba(245,158,11,0.15); color: var(--accent); padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+  h1 { font-size: 40px; line-height: 1.2; margin-bottom: 16px; }
+  .hero p { color: var(--muted); font-size: 17px; margin-bottom: 24px; }
+  .stats { display: flex; gap: 28px; margin-top: 20px; }
+  .stat strong { display: block; font-size: 24px; color: var(--accent); }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .form-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+  .form-card h3 { margin-bottom: 6px; font-size: 20px; }
+  .form-card p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+  input { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 8px; border: 1px solid var(--border); background: #11141a; color: var(--text); font-size: 15px; }
+  input:focus { outline: none; border-color: var(--accent); }
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 8px; background: var(--accent); color: #111; font-weight: 700; font-size: 16px; cursor: pointer; transition: 0.2s; }
+  .btn:hover { background: var(--accent-hover); }
+  section { padding: 60px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 28px; margin-bottom: 10px; }
+  .sub { color: var(--muted); margin-bottom: 32px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+  .card h3 { font-size: 18px; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+  .price { font-weight: 700; color: var(--accent); font-size: 18px; }
+  .calc-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 28px; align-items: center; }
+  .chk-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #11141a; border-radius: 8px; margin-bottom: 10px; cursor: pointer; border: 1px solid transparent; }
+  .chk-row:hover { border-color: var(--border); }
+  .chk-row input { width: 18px; height: 18px; margin: 0 12px 0 0; accent-color: var(--accent); }
+  .chk-left { display: flex; align-items: center; }
+  .total-box { background: #11141a; border: 1px solid var(--accent); border-radius: 12px; padding: 24px; text-align: center; }
+  .total-box span { color: var(--muted); font-size: 14px; }
+  .total-sum { font-size: 36px; font-weight: 800; color: var(--accent); margin: 8px 0 16px; }
+  footer { padding: 30px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 14px; }
+  .toast { position: fixed; bottom: 24px; right: 24px; background: #10b981; color: #fff; padding: 14px 20px; border-radius: 10px; font-weight: 600; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+  @media (max-width: 768px) {
+    .hero-grid, .calc-box { grid-template-columns: 1fr; }
+    h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="logo">ДРАЙВ<span>-ПРО</span></div>
+    <a href="tel:+79990001122" class="phone">+7 (999) 000-11-22</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge">Гарантия на все работы 12 месяцев</div>
+      <h1>Честный автосервис и шиномонтаж без навязанных услуг</h1>
+      <p>Компьютерная диагностика, плановое ТО, ремонт ходовой и замена масла за 40 минут. Запчасти в наличии на складе.</p>
+      <div class="stats">
+        <div class="stat"><strong>8 лет</strong><span>опыта мастеров</span></div>
+        <div class="stat"><strong>4.9 ★</strong><span>рейтинг клиентов</span></div>
+        <div class="stat"><strong>0 ₽</strong><span>осмотр ходовой</span></div>
+      </div>
+    </div>
+    <div class="form-card">
+      <h3>Записаться на сервис</h3>
+      <p>Перезвоним за 3 минуты и назовём точную цену</p>
+      <form onsubmit="sendForm(event)">
+        <input type="text" id="clientName" placeholder="Ваше имя" required>
+        <input type="text" id="carModel" placeholder="Марка и модель авто (например, Toyota Camry)" required>
+        <input type="tel" id="clientPhone" placeholder="+7 (___) ___-__-__" required>
+        <button type="submit" class="btn">Записаться со скидкой 10%</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <h2>Популярные услуги</h2>
+    <p class="sub">Фиксированная стоимость работ до начала ремонта</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Плановое ТО</h3>
+        <p>Замена масла в ДВС, масляного, воздушного и салонного фильтров с проверкой жидкостей.</p>
+        <div class="price">от 1 500 ₽</div>
+      </div>
+      <div class="card">
+        <h3>Ремонт ходовой</h3>
+        <p>Замена стоек, шаровых опор, сайлентблоков, рычагов и ступичных подшипников.</p>
+        <div class="price">от 1 200 ₽</div>
+      </div>
+      <div class="card">
+        <h3>Компьютерная диагностика</h3>
+        <p>Чтение и расшифровка ошибок ЭБУ, проверка датчиков, АКПП и систем ABS/SRS.</p>
+        <div class="price">1 000 ₽</div>
+      </div>
+      <div class="card">
+        <h3>Шиномонтаж и балансировка</h3>
+        <p>Сезонная переобувка R13–R21, правка дисков и герметизация бортов.</p>
+        <div class="price">от 1 800 ₽</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Онлайн-калькулятор ТО</h2>
+    <p class="sub">Отметьте нужные работы, чтобы сразу узнать примерную стоимость</p>
+    <div class="calc-box">
+      <div>
+        <label class="chk-row"><span class="chk-left"><input type="checkbox" value="1200" onchange="calcTotal()" checked>Замена масла и фильтра ДВС</span><strong>1 200 ₽</strong></label>
+        <label class="chk-row"><span class="chk-left"><input type="checkbox" value="800" onchange="calcTotal()">Замена воздушного и салонного фильтров</span><strong>800 ₽</strong></label>
+        <label class="chk-row"><span class="chk-left"><input type="checkbox" value="1000" onchange="calcTotal()">Компьютерная диагностика всех систем</span><strong>1 000 ₽</strong></label>
+        <label class="chk-row"><span class="chk-left"><input type="checkbox" value="1600" onchange="calcTotal()">Замена передних тормозных колодок</span><strong>1 600 ₽</strong></label>
+        <label class="chk-row"><span class="chk-left"><input type="checkbox" value="2200" onchange="calcTotal()">Комплексный шиномонтаж R16</span><strong>2 200 ₽</strong></label>
+      </div>
+      <div class="total-box">
+        <span>Итоговая стоимость работ:</span>
+        <div class="total-sum" id="sumDisplay">1 200 ₽</div>
+        <button class="btn" onclick="document.getElementById('clientName').focus()">Зафиксировать цену</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">Автосервис «Драйв-Про» • Ежедневно с 09:00 до 21:00 • ул. Центральная, 42</div>
+</footer>
+
+<div class="toast" id="toast">Заявка принята! Мастер свяжется с вами в течение 3 минут.</div>
+
+<script>
+  function calcTotal() {
+    let total = 0;
+    document.querySelectorAll('.calc-box input[type="checkbox"]:checked').forEach(el => {
+      total += Number(el.value);
+    });
+    document.getElementById('sumDisplay').textContent = total.toLocaleString('ru-RU') + ' ₽';
+  }
+  function sendForm(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.style.display = 'block';
+    e.target.reset();
+    setTimeout(() => { toast.style.display = 'none'; }, 4000);
+  }
+</script>
+</body>
+</html>
